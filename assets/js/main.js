@@ -80,24 +80,29 @@
     });
   }
 
-  const imageWithPlaceholder = (src, title, className = "", loading = "lazy") => {
+  const imageWithPlaceholder = (src, title, className = "", loading = "lazy", width = 0, height = 0) => {
     const wrapper = document.createElement("div");
     wrapper.className = `image-placeholder ${className}`.trim();
     wrapper.setAttribute("data-title", title);
     const image = document.createElement("img");
-    image.src = src;
     image.alt = title;
     image.loading = loading;
     image.decoding = "async";
+    if (width && height) {
+      image.width = width;
+      image.height = height;
+    }
     image.addEventListener("load", () => {
-      if (className.includes("project-image") && image.naturalWidth && image.naturalHeight) {
-        wrapper.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`;
+      if (!image.hasAttribute("width") || !image.hasAttribute("height")) {
+        image.width = image.naturalWidth;
+        image.height = image.naturalHeight;
       }
     }, { once: true });
     image.addEventListener("error", () => {
       image.remove();
       wrapper.classList.add("is-placeholder");
     }, { once: true });
+    image.src = src;
     wrapper.append(image);
     return wrapper;
   };
@@ -105,7 +110,14 @@
   const featuredProject = data.projects.find((project) => project.id === "eagles-conference-2026");
   const heroFeatured = document.getElementById("hero-featured");
   if (featuredProject && heroFeatured) {
-    heroFeatured.append(imageWithPlaceholder(featuredProject.image, featuredProject.title, "hero-featured-image", "eager"));
+    heroFeatured.append(imageWithPlaceholder(
+      featuredProject.image,
+      featuredProject.imageAlt || featuredProject.title,
+      "hero-featured-image",
+      "eager",
+      featuredProject.imageWidth,
+      featuredProject.imageHeight
+    ));
   }
 
   let visibleProjects = data.projects.filter((project) => project.visible);
@@ -122,7 +134,14 @@
     if (!project || !lightbox) return;
     const imageWrap = lightbox.querySelector(".lightbox-image-wrap");
     const logoImageClass = project.category === "Logo & Branding" ? "image-fit-logo" : "";
-    imageWrap.replaceChildren(imageWithPlaceholder(project.image, project.title, logoImageClass));
+    imageWrap.replaceChildren(imageWithPlaceholder(
+      project.image,
+      project.imageAlt || project.title,
+      logoImageClass,
+      "lazy",
+      project.imageWidth,
+      project.imageHeight
+    ));
     lightbox.querySelector(".lightbox-category").textContent = project.category;
     lightbox.querySelector(".lightbox-title").textContent = project.title;
     lightbox.querySelector(".lightbox-description").textContent = project.description;
@@ -212,11 +231,24 @@
       card.type = "button";
       card.setAttribute("aria-label", `View ${project.title}, ${project.category}`);
       const logoImageClass = project.category === "Logo & Branding" ? " image-fit-logo" : "";
-      card.append(imageWithPlaceholder(project.image, project.title, `project-image${logoImageClass}`));
+      card.append(imageWithPlaceholder(
+        project.image,
+        project.imageAlt || project.title,
+        `project-image${logoImageClass}`,
+        "lazy",
+        project.imageWidth,
+        project.imageHeight
+      ));
       const details = document.createElement("span");
       details.className = "project-card-details";
       details.innerHTML = `<span class="project-card-title">${escapeHtml(project.title)}</span><span class="project-card-category">${escapeHtml(project.category)}</span>`;
       card.append(details);
+      if (project.isNew) {
+        const badge = document.createElement("span");
+        badge.className = "project-new-badge";
+        badge.textContent = "New";
+        card.append(badge);
+      }
       card.addEventListener("click", () => openLightbox(project, card));
       projectGrid.append(card);
     });
@@ -224,7 +256,10 @@
   };
 
   if (filters && projectGrid) {
-    const categories = ["All", ...(data.categories || [])];
+    const categories = [
+      "All",
+      ...(data.categories || []).filter((category) => visibleProjects.some((project) => project.category === category))
+    ];
     categories.forEach((category, index) => {
       const button = document.createElement("button");
       button.className = "filter-button";
@@ -250,7 +285,14 @@
       const link = `project.html?id=${encodeURIComponent(project.id)}`;
       article.innerHTML = `<a class="case-image-link" href="${link}" aria-label="Read the ${escapeHtml(project.title)} case study"></a><div class="case-copy"><p class="eyebrow">${escapeHtml(project.category)}${project.year ? ` <span aria-hidden="true">·</span> ${escapeHtml(project.year)}` : ""}</p><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><a class="text-link" href="${link}">Explore case study <span aria-hidden="true">↗</span></a></div>`;
       const logoImageClass = project.category === "Logo & Branding" ? " image-fit-logo" : "";
-      article.querySelector(".case-image-link").append(imageWithPlaceholder(project.image, project.title, `case-image${logoImageClass}`));
+      article.querySelector(".case-image-link").append(imageWithPlaceholder(
+        project.image,
+        project.imageAlt || project.title,
+        `case-image${logoImageClass}`,
+        "lazy",
+        project.imageWidth,
+        project.imageHeight
+      ));
       caseList.append(article);
     });
   }

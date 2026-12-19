@@ -25,6 +25,112 @@ window.SITE_DATA = {
   siteUrl: "https://matandamabomba-design.github.io/graphic-design-portfolio/",
   categories: ["Logo & Branding", "Event Flyers", "Social Media", "Product Promo"],
   projects: [
+    {
+      id: "alumanum-staff-dinner",
+      title: "End of Year Staff Dinner",
+      category: "Event Flyers",
+      year: "2026",
+      client: "Alumanum Rural Investments Ltd",
+      image: "assets/images/projects/alumanum-staff-dinner-flyer.webp",
+      imageAlt: "Green and gold Alumanum end-of-year staff dinner invitation with wine glasses and event details",
+      imageWidth: 736,
+      imageHeight: 920,
+      description: "Invitation flyer for a company staff dinner in Gulu City.",
+      visible: true,
+      featured: true,
+      isNew: true,
+      caseStudy: {
+        role: "Invitation flyer design",
+        brief: "I designed an invitation for Alumanum Rural Investments Ltd's end-of-year staff dinner, with a warm but professional feel.",
+        approach: [
+          "I built the design around a deep green palette that echoes the company logo.",
+          "The gold \"YEAR\" headline gives the event a festive, premium feel, while the wine glasses and soft bokeh set the mood for an evening dinner.",
+          "I grouped the date, venue, time and casual dress code in one glass-style panel so guests can find the key details at a glance."
+        ],
+        deliverables: ["I prepared a portrait invitation flyer for WhatsApp and Instagram."],
+        details: "Friday 18 December 2026, 6:30pm, Churchill Courts, Gulu City.",
+        gallery: []
+      }
+    },
+    {
+      id: "fca-dice-graduation",
+      title: "DICE Programme Graduation",
+      category: "Event Flyers",
+      year: "2026",
+      client: "Finn Church Aid, DICE Programme",
+      image: "assets/images/projects/fca-dice-graduation-flyer.webp",
+      imageAlt: "Bright green Finn Church Aid DICE Programme graduation flyer with a graduation cap, programme photos and event details",
+      imageWidth: 736,
+      imageHeight: 858,
+      description: "Event flyer for a graduation ceremony at the FCA Solutions Hub.",
+      visible: true,
+      featured: true,
+      isNew: true,
+      caseStudy: {
+        role: "Event flyer design",
+        brief: "I was asked to design the flyer for the Finn Church Aid DICE Programme graduation, the programme I studied in.",
+        approach: [
+          "I used a bright green textured background and a bold graduation cap to set a celebratory tone straight away.",
+          "I placed real programme photos in framed panels to show the community behind the event, and added graduate silhouettes along the bottom for energy and a sense of achievement.",
+          "I made the large white \"GRADUATION\" headline readable from a distance and separated the time, date and venue into clear boxes."
+        ],
+        deliverables: ["I prepared a portrait event flyer for print and social media."],
+        details: "Wednesday 16 December 2026, 9:30am–1:00pm, FCA Solutions Hub, Muyenga, Kampala.",
+        gallery: []
+      }
+    },
+    {
+      id: "gcvrmi-youth-conference",
+      title: "First Annual Youth Conference",
+      category: "Event Flyers",
+      year: "2026",
+      client: "God's Chosen Vessel and Revival Ministries International",
+      image: "assets/images/projects/gcvrmi-youth-conference-flyer.webp",
+      imageAlt: "Sky-blue youth conference flyer with speaker portraits, a central circular frame, theme and schedule",
+      imageWidth: 736,
+      imageHeight: 981,
+      description: "Conference flyer featuring speakers, theme and schedule.",
+      visible: true,
+      featured: true,
+      isNew: true,
+      caseStudy: {
+        role: "Conference flyer design",
+        brief: "I designed the ministry's first annual youth conference flyer to introduce the speakers, theme and schedule clearly.",
+        approach: [
+          "With many people to feature, I arranged the speakers in a structured grid around a central circular frame so every face gets equal attention and the layout stays balanced.",
+          "I used a bright sky-blue background to keep the mood youthful and hopeful, with orange highlights to make the theme, dates and times stand out."
+        ],
+        deliverables: ["I prepared a portrait event flyer for WhatsApp and social media."],
+        details: "12–13 December 2026, Naguru Go Down, around Happy Street.",
+        gallery: []
+      }
+    },
+    {
+      id: "irm-40-days-prayer-fasting",
+      title: "40 Days Prayers & Fasting 2026",
+      category: "Event Flyers",
+      year: "2026",
+      client: "International Rescue Ministry",
+      image: "assets/images/projects/irm-40-days-prayer-fasting-flyer.webp",
+      imageAlt: "International Rescue Ministry prayer and fasting flyer with a large orange-to-green 40, host portrait, service times and QR code",
+      imageWidth: 736,
+      imageHeight: 920,
+      description: "End-of-year prayer and fasting campaign flyer with online join QR code.",
+      visible: true,
+      featured: true,
+      isNew: true,
+      caseStudy: {
+        role: "Campaign flyer design",
+        brief: "I designed an end-of-year 40-day prayer and fasting flyer for International Rescue Ministry, with clear service times and an easy way to join online. I also designed the ministry's Eagles Conference 2026 poster.",
+        approach: [
+          "I used a large orange-to-green gradient \"40\" to anchor the design, with the host in the foreground and the theme beside him.",
+          "I grouped the meeting times into morning and evening services, then added a bright QR call-to-action to make joining the online community quick."
+        ],
+        deliverables: ["I prepared a portrait campaign flyer for social media and WhatsApp communities."],
+        details: "Saturday 21 November 2026 to Friday 1 January 2027, with morning and evening services, Kinshasa time.",
+        gallery: []
+      }
+    },
     // visible:true shows it on the site. Set false to hide.
     {
       id: "international-rescue-ministry-logo",
@@ -65,6 +171,7 @@ window.SITE_DATA = {
       title: "Eagles Conference 2026",
       category: "Event Flyers",
       year: "2026",
+      client: "International Rescue Ministry",
       image: "assets/images/projects/eagles-conference-2026.jpg",
       description: "Conference poster for International Rescue Ministry, Kinshasa.",
       visible: true,
